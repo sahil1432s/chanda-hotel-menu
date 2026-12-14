@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Chanda Hotel — Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@500;600;700&family=Noto+Sans+Devanagari:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF2E1;
+      --card: #FFFFFF;
+      --maroon: #7A101E;
+      --maroon-dark: #550812;
+      --gold: #C4831D;
+      --gold-light: #E0A030;
+      --ink: #160C08;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #FFFFFF 0%, var(--bg) 75%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 16px 12px 36px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      padding: 16px 14px 18px;
+      background: var(--card);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(122, 16, 30, 0.08);
+      margin-bottom: 16px;
+    }
+    .logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2.5px solid var(--maroon);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      color: var(--maroon);
+      font-size: 1.75rem;
+      letter-spacing: 2px;
+      line-height: 1.15;
+    }
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      color: #9A5E08;
+      font-size: 0.9rem;
+      letter-spacing: 5px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .hindi-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--maroon-dark), var(--maroon), var(--maroon-dark));
+      border: 1px solid var(--gold-light);
+      color: #FFF9EB;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--maroon);
+      color: #FFF9EB;
+      border: 1px solid var(--gold-light);
+    }
+    .btn-outline {
+      background: #FFFDF8;
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+    }
+    .hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #6B5346;
+      margin-bottom: 12px;
+    }
+    .page-card {
+      background: var(--card);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(85, 8, 18, 0.08);
+    }
+    .page-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--maroon);
+      color: #FFF9EB;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .page-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 6, 7, 0.94);
+      z-index: 999;
+      padding: 16px;
+      overflow: auto;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 92vh;
+      border-radius: 8px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      background: var(--maroon);
+      color: #FFF9EB;
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="logo.png" alt="Chanda Hotel Logo" class="logo">
+      <h1>CHANDA HOTEL</h1>
+      <div class="subtitle">MENU</div>
+      <div class="hindi-pill">✦ &nbsp; यहां अट्ठे मिलता है &nbsp; ✦</div>
+      <div class="actions">
+        <a href="#page1" class="btn btn-outline">Page 1: Starters, Noodles &amp; Rolls</a>
+        <a href="#page2" class="btn btn-outline">Page 2: Main Course, Breads &amp; Rice</a>
+        <a href="Chanda_Hotel_Menu.pdf" download class="btn btn-primary">Download Menu PDF</a>
+      </div>
+    </header>
+
+    <p class="hint">Tap any menu page to enlarge, or pinch to zoom.</p>
+
+    <section id="page1" class="page-card">
+      <div class="page-label">
+        <span>PAGE 1 — STARTERS, NOODLES &amp; ROLLS</span>
+        <span>CHANDA HOTEL</span>
+      </div>
+      <img src="menu-page-1.png" alt="Chanda Hotel Menu Page 1 — Starters, Noodles and Rolls" onclick="openZoom(this.src)">
+    </section>
+
+    <section id="page2" class="page-card">
+      <div class="page-label">
+        <span>PAGE 2 — MAIN COURSE, BREADS, RICE &amp; SIDES</span>
+        <span>CHANDA HOTEL</span>
+      </div>
+      <img src="menu-page-2.png" alt="Chanda Hotel Menu Page 2 — Indian Main Course, Breads, Rice and Sides" onclick="openZoom(this.src)">
+    </section>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeZoom()">
+    <button class="lightbox-close" type="button" onclick="closeZoom()">Close ✕</button>
+    <img id="lightbox-img" src="" alt="Enlarged Menu">
+  </div>
+
+  <script>
+    function openZoom(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeZoom() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
